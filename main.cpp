@@ -92,3 +92,56 @@ void ranking(Series<T> &s) {
 
     for (int i = 0; i < s.getSize(); i++)
         cout << i + 1 << ". " << temp[i] << endl;
+
+delete[] temp;
+}
+
+int main() {
+    int n;
+
+    try {
+        cout << "TREASURY BILL RATE COMPARISON TOOLKIT\n";
+
+        cout << "\nEnter number of instruments: ";
+        cin >> n;
+
+        if (n <= 0)
+            throw "Invalid number of instruments!";
+
+        // Integer Series (Basis Points)
+        Series<int> s1(n);
+
+        cout << "\nEnter rates in Basis Points:\n";
+        s1.input();
+
+        // Float Series (Percentage)
+        Series<float> s2(n);
+
+        cout << "\nEnter rates in Percentage:\n";
+        s2.input();
+
+        // Integer Rate Results
+        cout << "\n--- BASIS POINTS ---\n";
+
+        cout << "Best Yield: " << bestYield(s1) << endl;
+        cout << "Worst Yield: " << worstYield(s1) << endl;
+        cout << "Average: " << average(s1) << endl;
+
+        ranking(s1);
+
+        // Float Rate Results
+        cout << "\n--- PERCENTAGE ---\n";
+
+        cout << "Best Yield: " << bestYield(s2) << "%" << endl;
+        cout << "Worst Yield: " << worstYield(s2) << "%" << endl;
+        cout << "Average: " << average(s2) << "%" << endl;
+
+        ranking(s2);
+    }
+
+    catch (const char *msg) {
+        cout << "\nError: " << msg << endl;
+    }
+
+    return 0;
+}
